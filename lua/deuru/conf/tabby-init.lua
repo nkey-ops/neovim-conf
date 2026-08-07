@@ -113,7 +113,7 @@ require('tabby').setup({
         return {
             {
                 { '  ', hl = theme.current_tab },
-                line.sep(vim.api.nvim_get_current_tabpage() == 1 and '' or '', theme.current_tab, theme.tail),
+                line.sep(current_tab_number == 1 and '' or '', theme.current_tab, theme.tail),
 
             },
             line.tabs().foreach(function(tab)
@@ -125,7 +125,7 @@ require('tabby').setup({
                 tab_sign.hl.bg = get_rgb(hl, false)
 
                 local start_sign = tab.is_current() and '' or ''
-                local end_sign = tab.number() - current_tab_number == -1 and '' or ''
+                local end_sign = ((tab.number() - current_tab_number) == -1) and '' or ''
 
                 return {
                     line.sep(start_sign, hl, theme.tail),
@@ -139,8 +139,7 @@ require('tabby').setup({
             end),
             line.sep('%=s', theme.tail, theme.tail),
             (function()
-                if not vim.b[0].extended_marks_cwd_mark_key
-                    and not vim.b[0].extended_marks_cwd_mark_key then
+                if not vim.b[0].extended_marks_cwd_mark_key then
                     return ""
                 end
 
@@ -187,8 +186,6 @@ end, {})
 
 vim.api.nvim_set_keymap("n", "<leader>ta", ":$tabnew<CR>", { noremap = true })
 vim.api.nvim_set_keymap("n", "<leader>to", ":tabonly<CR>", { noremap = true })
-vim.api.nvim_set_keymap("n", "<leader>tn", ":tabn<CR>", { noremap = true })
-vim.api.nvim_set_keymap("n", "<leader>tp", ":tabp<CR>", { noremap = true })
 -- move current tab to previous position
 vim.api.nvim_set_keymap("n", "<leader>tmp", ":-tabmove<CR>", { noremap = true })
 -- move current tab to next position

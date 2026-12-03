@@ -27,7 +27,7 @@ return function()
         local last_slash
         local last_dollar_sign
         for i = 17, #tbl do
-            c = tbl[i] -- Note: produces char codes instead of chars.
+            local c = tbl[i] -- Note: produces char codes instead of chars.
             if c == 47 then
                 last_slash = i
             end
@@ -55,6 +55,7 @@ return function()
             -- tiebreak = function(current_entry, existing_entry, _)
             --     return current_entry.value:len() < existing_entry.value:len()
             -- end,
+            -- prefilter_sorter = function(opts) P(opts)end,
             mappings = {
                 i = {
                     -- exit on esc press

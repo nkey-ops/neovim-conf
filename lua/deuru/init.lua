@@ -151,10 +151,12 @@ local plugins = {
         },
         ft = { "java", "class" },
         config = function()
-            vim.api.nvim_create_autocmd('filetype', {
+            vim.api.nvim_create_autocmd('FileType', {
                 pattern = "java",
                 callback = function()
-                    require("jdtls").start_or_attach(req_conf("java")())
+                    local conf =
+                        (vim.g.java_profile == "java-min" and "java-min" or "java")
+                    require("jdtls").start_or_attach(req_conf(conf)())
                 end
             })
             req_conf("java-init")
@@ -291,6 +293,8 @@ local plugins = {
             vim.keymap.set("n", "`", marks.jump_to_cwd_or_local_mark)
             vim.keymap.set("n", "M", marks.set_global_or_tab_mark)
             vim.keymap.set("n", "'", marks.jump_to_global_or_tab_mark)
+            vim.keymap.set("n", "<A-`>M", marks.open_cwd_marks_picker)
+            vim.keymap.set("n", "<A-`>m", marks.open_local_marks_picker)
         end,
     },
     {
@@ -423,7 +427,15 @@ local plugins = {
                     -- opts = { show_presets = false },
                     claude_code = function()
                         return require("codecompanion.adapters")
-                            .extend("claude_code", {})
+                            .extend("claude_code",
+                                {
+                                    -- commands = {
+                                    --     default = {
+                                    --         "/home/local/.config/nvim/claude.bash"
+                                    --     }
+                                    -- },
+                                }
+                            )
                     end,
                 },
                 http = {
@@ -546,4 +558,5 @@ local plugins = {
         end
     }
 }
+
 require("lazy").setup(plugins)

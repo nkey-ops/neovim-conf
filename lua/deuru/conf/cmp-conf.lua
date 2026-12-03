@@ -241,7 +241,6 @@ return function()
                     end
                 end
 
-
                 local diff = #o1_insert_text - #o2_insert_text
                 -- [2.1] same lengths
                 if diff == 0 then
@@ -261,17 +260,30 @@ return function()
                             local arg_diff = o1_arg_count - o2_arg_count
                             return arg_diff < 0
                         end
-                        if diff == 0 then return nil end
-                        return diff < 0
+
+                        if o1.score > o2.score then
+                            return true
+                        elseif o1.score < o2.score then
+                            return false
+                        else
+                            return false
+                        end
                     end
 
+                    if true then return nil end
                     -- [2.1.1] if one is a function, lower its rate
                     if o1_kind == 2 then
                         return false
                     elseif o2_kind == 2 then
                         return true
                     else
-                        return nil
+                        if o1.score > o2.score then
+                            return true
+                        elseif o1.score < o2.score then
+                            return false
+                        else
+                            return false
+                        end
                     end
                 end
 
@@ -398,7 +410,7 @@ return function()
             disallow_partial_matching = false, --
             disallow_prefix_unmatching = true, --
             disallow_symbol_nonprefix_matching = true,
-	    disallow_case_insensetive_matching = false
+            disallow_case_insensetive_matching = true
         },
         sorting = {
             comparators = comparators

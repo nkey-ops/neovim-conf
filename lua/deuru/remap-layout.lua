@@ -53,6 +53,7 @@ M.set_layout = function()
         vim.keymap.set("n", "=", "-", opts)
         vim.keymap.set("n", "z", "y")
         vim.keymap.set("n", "zz", "yy", opts)
+        vim.keymap.set("n", "z=", "z=", opts)
 
         print("CZ Layout was set")
     elseif layout:match("00000000") then -- us

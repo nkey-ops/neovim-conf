@@ -52,12 +52,12 @@ return function()
             "--add-opens", "java.base/java.util=ALL-UNNAMED",
             "--add-opens", "java.base/java.lang=ALL-UNNAMED",
 
-            "-XX:+UseParallelGC",
-            "-XX:GCTimeRatio=4",
-            "-XX:AdaptiveSizePolicyWeight=90",
-            "-Dsun.zip.disableMemoryMapping=true",
-            "-Xms200m",
-            "-Xmx800m",
+            -- "-XX:+UseParallelGC",
+            -- "-XX:GCTimeRatio=4",
+            -- "-XX:AdaptiveSizePolicyWeight=90",
+            -- "-Dsun.zip.disableMemoryMapping=true",
+            -- "-Xms200m",
+            -- "-Xmx800m",
 
             -- '-Xmx1000M',
             -- '-XX:ReservedCodeCacheSize=64m',
@@ -129,6 +129,11 @@ return function()
                 },
                 format = {
                     enabled = true,
+                    settings = {
+                        url = vim.fn.expand("~/.config/nvim/addons/java-format-styles.xml"),
+                        -- Optional: Specify the profile name from the XML file
+                        profile = "GoogleStyle",
+                    }
                 },
                 -- inlayhints = {
                 -- enabled = false,

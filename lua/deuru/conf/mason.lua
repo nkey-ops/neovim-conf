@@ -16,7 +16,7 @@ for _, package_name in ipairs(packages) do
         print("Not Installed", package_name)
         local package = mason_registry.get_package(package_name)
         Package.install(package, {})
-        print("Added to Installentiou queue", package_name)
+        print("Added to Installention queue", package_name)
     end
 end
 
@@ -44,16 +44,17 @@ vim.lsp.config("lua_ls", {
                 --     "${3rd}/luv/library",
                 --     "${3rd}/busted/library",
                 --     "/home/local/.local/share/nvim/lazy/mason-lspconfig.nvim",
-                --     "/home/local/table/extended-marks.nvim/"
+                --     "/home/local/table/extended-marks.nvim"
                 -- },
-                -- -- or pull in all of 'runtimepath'. NOTE: this is a lot slower and will cause issues when working on your own configuration (see https://github.com/neovim/nvim-lspconfig/issues/3189)
+                -- -- or pull in all of 'runtimepath'. NOTE: this is a lot slower and will
+                -- cause issues when working on your own configuration
+                -- (see https://github.com/neovim/nvim-lspconfig/issues/3189)
                 library = vim.api.nvim_get_runtime_file("", true)
             },
+            codeLens = { enable = false },
+            hint = { enable = false }
         })
     end,
-    settings = {
-        Lua = {}
-    }
 })
 
 require('mason-lspconfig').setup(
